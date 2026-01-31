@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Converter - Chuyển đổi định dạng ảnh</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- JSZip và FileSaver từ CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🖼️ Image Converter</h1>
+        <p class="subtitle">
+          Chuyển đổi định dạng ảnh nhanh chóng - Hoàn toàn miễn phí & bảo mật
+        </p>
+      </header>
+
+      <!-- Upload Area -->
+      <div class="upload-section">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📁</div>
+          <h3>Kéo thả ảnh vào đây</h3>
+          <p>hoặc</p>
+          <label class="upload-btn">
+            <input
+              type="file"
+              id="fileInput"
+              multiple
+              accept="image/*"
+              hidden
+            />
+            Chọn ảnh từ máy tính
+          </label>
+          <p class="upload-hint">Hỗ trợ: JPG, PNG, WebP, GIF, BMP, TIFF</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-section" id="controlsSection">
+        <div class="control-group">
+          <label for="formatSelect">Định dạng đích:</label>
+          <select id="formatSelect">
+            <option value="original">Giữ nguyên định dạng gốc</option>
+            <option value="jpeg">JPEG (.jpg)</option>
+            <option value="png">PNG (.png)</option>
+            <option value="webp">WebP (.webp)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="qualitySlider"
+            >Chất lượng: <span id="qualityValue">90</span>%</label
+          >
+          <input
+            type="range"
+            id="qualitySlider"
+            min="10"
+            max="100"
+            value="90"
+          />
+          <div class="quality-labels">
+            <span>Nhỏ gọn</span>
+            <span>Chất lượng cao</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>
+            <input type="checkbox" id="resizeCheckbox" />
+            Thay đổi kích thước
+          </label>
+          <div class="resize-options" id="resizeOptions">
+            <input
+              type="number"
+              id="resizeWidth"
+              placeholder="Chiều rộng"
+              min="1"
+            />
+            <span>×</span>
+            <input
+              type="number"
+              id="resizeHeight"
+              placeholder="Chiều cao"
+              min="1"
+            />
+            <label>
+              <input type="checkbox" id="keepAspectRatio" checked />
+              Giữ tỷ lệ
+            </label>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="convertBtn" disabled>
+            <span class="btn-icon">🔄</span> Chuyển đổi tất cả
+          </button>
+          <button class="btn btn-success" id="downloadBtn" disabled>
+            <span class="btn-icon">📥</span> Tải về (ZIP)
+          </button>
+          <button class="btn btn-danger" id="clearBtn">
+            <span class="btn-icon">🗑️</span> Xóa tất cả
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section" id="progressSection">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">Đang xử lý...</p>
+      </div>
+
+      <!-- Statistics -->
+      <div class="stats-section" id="statsSection">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <span class="stat-label">Tổng dung lượng gốc</span>
+            <span class="stat-value" id="originalSize">0 KB</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✨</div>
+          <div class="stat-info">
+            <span class="stat-label">Dung lượng sau chuyển đổi</span>
+            <span class="stat-value" id="convertedSize">0 KB</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💾</div>
+          <div class="stat-info">
+            <span class="stat-label">Tiết kiệm</span>
+            <span class="stat-value" id="savedSize">0 KB (0%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image List -->
+      <div class="images-section" id="imagesSection">
+        <h2>Danh sách ảnh (<span id="imageCount">0</span>)</h2>
+        <div class="images-grid" id="imagesGrid">
+          <!-- Images will be added here dynamically -->
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          🔒 Tất cả ảnh được xử lý trực tiếp trên trình duyệt - Không upload lên
+          server
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/converter.js"></script>
+    <script src="js/zipper.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
